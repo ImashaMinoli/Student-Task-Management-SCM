@@ -17,6 +17,7 @@
 | CI-07 | Task data (browser localStorage key `student-tasks`) | Data | Developer | v0.1 |
 | CI-08 | Initial SCM records (`docs/initial-scm-records.js`) | Data | SCM Lead | v0.1 |
 
+
 ## Baseline:
 
 Baseline ID: BL-01
