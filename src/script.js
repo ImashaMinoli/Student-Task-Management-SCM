@@ -10,6 +10,7 @@ const summary = document.getElementById("summary");
 const progressBar = document.getElementById("progress-bar");
 const filterButtons = document.querySelectorAll(".filter");
 const clearButton = document.getElementById("clear-completed");
+const formError = document.getElementById("form-error");
 
 function loadTasks() {
   const stored = localStorage.getItem(STORAGE_KEY);
@@ -51,6 +52,13 @@ function clearCompleted() {
   render();
 }
 
+function todayString() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
 function getVisibleTasks() {
   if (currentFilter === "active") return tasks.filter((t) => !t.done);
   if (currentFilter === "done") return tasks.filter((t) => t.done);
@@ -77,6 +85,8 @@ function createTaskElement(task) {
   if (task.due) {
     const meta = document.createElement("span");
     meta.className = "task-meta";
+    // CR-02: highlight overdue tasks that are not completed yet
+    if (!task.done && task.due < todayString()) meta.classList.add("overdue");
     meta.textContent = "Due " + task.due;
     info.appendChild(meta);
   }
@@ -111,14 +121,41 @@ function render() {
   progressBar.style.width = tasks.length ? (completed / tasks.length) * 100 + "%" : "0";
 }
 
+// CR-03: validate the new task. Returns an error message, or "" when valid.
+function validateTask(title, due) {
+  if (title.length < 3) return "Task title must be at least 3 characters.";
+  if (title.length > 80) return "Task title must be 80 characters or fewer.";
+  const duplicate = tasks.some(
+    (t) => !t.done && t.title.toLowerCase() === title.toLowerCase()
+  );
+  if (duplicate) return "This task is already in your list.";
+  const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
+  if (due && due < today) return "Due date cannot be in the past.";
+  return "";
+}
+
+function showError(message) {
+  formError.textContent = message;
+  formError.hidden = !message;
+  titleInput.classList.toggle("invalid", Boolean(message));
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const title = titleInput.value.trim();
-  if (!title) return;
+  const error = validateTask(title, dueInput.value);
+  if (error) {
+    showError(error);
+    return;
+  }
+  showError("");
   addTask(title, dueInput.value, priorityInput.value);
   form.reset();
   priorityInput.value = "Medium";
 });
+
+titleInput.addEventListener("input", () => showError(""));
+dueInput.addEventListener("input", () => showError(""));
 
 clearButton.addEventListener("click", clearCompleted);
 

@@ -18,7 +18,9 @@ A simple web app for students to add, track and complete their tasks.
 - Mark tasks as completed
 - Filter by All, Active or Completed
 - Tasks are saved in the browser (localStorage)
-- On first run, the list is pre-filled from `docs/initial-scm-records.js`
+- Overdue due dates are shown in red
+- Input validation: title of 3 to 80 characters, no duplicate active tasks, no past due dates
+- On first run, the list is pre-filled from `tests/initial-scm-records.js`
 
 ## Project Structure
 
@@ -29,13 +31,22 @@ StudentTaskManagement/
 │   ├── style.css
 │   └── script.js
 ├── tests/
-│   └── test-cases.md
+│   ├── test-cases.md
+│   └── initial-scm-records.js
 ├── docs/
 │   ├── scm-record.md
-│   └── initial-scm-records.js
+│   ├── change-request-01.md
+│   ├── change-request-02.md
+│   ├── change-request-03.md
+│   └── conflict-01.md
 ├── .gitignore
 └── README.md
 ```
+
+## Branching Strategy
+
+Feature-branch workflow. `main` is the stable version. Each change request is developed on its own branch (`feature/CR-02-ui-update`, `feature/CR-03-validation`) and merged into `main` after testing. See `docs/scm-record.md`.
+
 ## Current Development Status
-Initial version completed.
-Version : 0.1.0 
+CR-02 (UI update) and CR-03 (validation) are merged into `main`. Merge conflict CON-01 is resolved (see `docs/conflict-01.md`).
+Version : 0.1.0 baseline plus CR-02 and CR-03 

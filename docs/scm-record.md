@@ -2,7 +2,7 @@
 
 **Project:** Student Task Management
 **Course:** CSE2552 – Software Configuration Management
-**Practical:** Day 02
+**Practical:** Day 02 – Day 04
 
 ## Configuration Items
 
@@ -15,7 +15,9 @@
 | CI-05 | Build/configuration files (`.gitignore`) | Configuration | Developer | v0.1 |
 | CI-06 | Stylesheet (`src/style.css`) | Software | Developer | v0.1 |
 | CI-07 | Task data (browser localStorage key `student-tasks`) | Data | Developer | v0.1 |
-| CI-08 | Initial SCM records (`docs/initial-scm-records.js`) | Data | SCM Lead | v0.1 |
+| CI-08 | Initial SCM records (`tests/initial-scm-records.js`) | Data | SCM Lead | v0.1 |
+| CI-09 | Change requests (`docs/change-request-01.md`, `-02.md`, `-03.md`) | Documentation | SCM Lead | v0.2 |
+| CI-10 | Conflict record (`docs/conflict-01.md`) | Documentation | SCM Lead | v0.2 |
 
 ## Baseline:
 
@@ -23,4 +25,57 @@ Baseline ID: BL-01
 Version: V0.1.0
 Date: 2026-11-02
 Include Changes: CR-01
-Staus: Approved
+Status: Approved
+
+
+## Change Log
+
+| Change ID | Description | Branch | Status |
+|-----------|-------------|--------|--------|
+| CR-01 | Add "Clear completed" button | main | Merged (BL-01) |
+| CR-02 | UI update: plain card layout, centred heading, overdue date highlight | `feature/CR-02-ui-update` | Merged into main |
+| CR-03 | Task validation: title length, duplicate title, past due date | `feature/CR-03-validation` | Merged into main (conflict CON-01 resolved) |
+
+## Integration Records
+
+**Day 04 – Task 06, after merging CR-02 into main**
+
+Integration Test:
+PASS
+
+- Page loads: PASS
+- UI works: PASS
+- Existing functionality (add, complete, filter, delete, clear completed): PASS
+
+**Day 04 – Task 11, after resolving CON-01 and merging CR-03 into main**
+
+Conflict Resolution Test
+CR-02 UI: PASS
+CR-03 Validation: PASS
+Existing functionality: PASS
+Overall: PASS
+
+Conflict record: `docs/conflict-01.md`
+
+## Branching Strategy
+
+The team uses a **feature-branch workflow**. Nobody implements a change directly on `main`. Each change request gets its own short-lived branch, and it is merged into `main` only after it is finished and tested.
+
+**Why this approach for this project:**
+
+- The team is small (two developers working at the same time), so a full Git Flow with `develop` and `release` branches would add work without benefit.
+- Each change request (CR-02, CR-03) is independent, so it maps cleanly to one branch.
+- `main` always stays stable and runnable, which gives us a safe baseline for tagging in the next practical.
+- It is not trunk-based development, because the changes are not tiny enough to commit straight to `main` many times a day.
+
+| Branch | Purpose |
+|--------|---------|
+| `main` | Stable integrated version. |
+| `feature/CR-02-ui-update` | UI development (CR-02). |
+| `feature/CR-03-validation` | Validation development (CR-03). |
+
+**Rules:**
+
+- Branch names use `feature/<change-id>-<short-name>`.
+- Commit small logical changes and put the change ID in the commit message (for example `feat: implement CR-02 UI update`).
+- Merge into `main` with `git merge`, then test the application again.
