@@ -70,20 +70,22 @@ Final Test: PASS (see `docs/final-test-report.md`)
 
 ## Final Baseline
 
-Baseline ID: BL-02
-Version: v1.0.0
-Date: 2026-11-30
+Baseline ID: BL-02 <br>
+Version: v1.0.0 <br>
+Date: 2026-11-30 <br>
 Changes Included:
-CR-01
-CR-02
-CR-03
-CR-04
+
+- CR-01
+- CR-02
+- CR-03
+- CR-04
 
 Branches:
 main
-feature/CR-02-ui-update
-feature/CR-03-validation
-feature/CR-04-final-improvement
+
+- feature/CR-02-ui-update
+- feature/CR-03-validation
+- feature/CR-04-final-improvement
 
 Conflicts:
 CON-01
@@ -96,25 +98,8 @@ Approved
 
 Git tag: `v1.0.0` ("Final SCM practical baseline")
 
-## Branching Strategy
-
-The team uses a **feature-branch workflow**. Nobody implements a change directly on `main`. Each change request gets its own short-lived branch, and it is merged into `main` only after it is finished and tested.
-
-**Why this approach for this project:**
-
-- The team is small (two developers working at the same time), so a full Git Flow with `develop` and `release` branches would add work without benefit.
-- Each change request (CR-02, CR-03) is independent, so it maps cleanly to one branch.
-- `main` always stays stable and runnable, which gives us a safe baseline for tagging in the next practical.
-- It is not trunk-based development, because the changes are not tiny enough to commit straight to `main` many times a day.
-
 | Branch                     | Purpose                         |
 | -------------------------- | ------------------------------- |
 | `main`                     | Stable integrated version.      |
 | `feature/CR-02-ui-update`  | UI development (CR-02).         |
 | `feature/CR-03-validation` | Validation development (CR-03). |
-
-**Rules:**
-
-- Branch names use `feature/<change-id>-<short-name>`.
-- Commit small logical changes and put the change ID in the commit message (for example `feat: implement CR-02 UI update`).
-- Merge into `main` with `git merge`, then test the application again.
