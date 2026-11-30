@@ -6,18 +6,18 @@
 
 ## Configuration Items
 
-| CI ID | Configuration Item | Type | Owner | Version/Status |
-|-------|--------------------|------|-------|----------------|
-| CI-01 | Source code (`src/index.html`, `src/script.js`) | Software | Team | v0.1 |
-| CI-02 | README | Documentation | Team | v0.1 |
-| CI-03 | SCM record | Documentation | SCM Lead | v0.1 |
-| CI-04 | Test cases (`tests/test-cases.md`) | Test artifact | Reviewer | v0.1 |
-| CI-05 | Build/configuration files (`.gitignore`) | Configuration | Developer | v0.1 |
-| CI-06 | Stylesheet (`src/style.css`) | Software | Developer | v0.1 |
-| CI-07 | Task data (browser localStorage key `student-tasks`) | Data | Developer | v0.1 |
-| CI-08 | Initial SCM records (`tests/initial-scm-records.js`) | Data | SCM Lead | v0.1 |
-| CI-09 | Change requests (`docs/change-request-01.md`, `-02.md`, `-03.md`) | Documentation | SCM Lead | v0.2 |
-| CI-10 | Conflict record (`docs/conflict-01.md`) | Documentation | SCM Lead | v0.2 |
+| CI ID | Configuration Item                                                | Type          | Owner     | Version/Status |
+| ----- | ----------------------------------------------------------------- | ------------- | --------- | -------------- |
+| CI-01 | Source code (`src/index.html`, `src/script.js`)                   | Software      | Team      | v0.1           |
+| CI-02 | README                                                            | Documentation | Team      | v0.1           |
+| CI-03 | SCM record                                                        | Documentation | SCM Lead  | v0.1           |
+| CI-04 | Test cases (`tests/test-cases.md`)                                | Test artifact | Reviewer  | v0.1           |
+| CI-05 | Build/configuration files (`.gitignore`)                          | Configuration | Developer | v0.1           |
+| CI-06 | Stylesheet (`src/style.css`)                                      | Software      | Developer | v0.1           |
+| CI-07 | Task data (browser localStorage key `student-tasks`)              | Data          | Developer | v0.1           |
+| CI-08 | Initial SCM records (`tests/initial-scm-records.js`)              | Data          | SCM Lead  | v0.1           |
+| CI-09 | Change requests (`docs/change-request-01.md`, `-02.md`, `-03.md`) | Documentation | SCM Lead  | v0.2           |
+| CI-10 | Conflict record (`docs/conflict-01.md`)                           | Documentation | SCM Lead  | v0.2           |
 
 ## Baseline:
 
@@ -27,14 +27,14 @@ Date: 2026-11-02
 Include Changes: CR-01
 Status: Approved
 
-
 ## Change Log
 
-| Change ID | Description | Branch | Status |
-|-----------|-------------|--------|--------|
-| CR-01 | Add "Clear completed" button | main | Merged (BL-01) |
-| CR-02 | UI update: plain card layout, centred heading, overdue date highlight | `feature/CR-02-ui-update` | Merged into main |
-| CR-03 | Task validation: title length, duplicate title, past due date | `feature/CR-03-validation` | Merged into main (conflict CON-01 resolved) |
+| Change ID | Description                                                           | Branch                           | Status                                      |
+| --------- | --------------------------------------------------------------------- | -------------------------------- | ------------------------------------------- |
+| CR-01     | Add "Clear completed" button                                          | main                             | Merged (BL-01)                              |
+| CR-02     | UI update: plain card layout, centred heading, overdue date highlight | `feature/CR-02-ui-update`        | Merged into main                            |
+| CR-03     | Task validation: title length, duplicate title, past due date         | `feature/CR-03-validation`       | Merged into main (conflict CON-01 resolved) |
+| CR-04     | Add background effect and make glass card                             | `feature/CR-04-final-improvment` | Merged into main                            |
 
 ## Integration Records
 
@@ -68,10 +68,10 @@ The team uses a **feature-branch workflow**. Nobody implements a change directly
 - `main` always stays stable and runnable, which gives us a safe baseline for tagging in the next practical.
 - It is not trunk-based development, because the changes are not tiny enough to commit straight to `main` many times a day.
 
-| Branch | Purpose |
-|--------|---------|
-| `main` | Stable integrated version. |
-| `feature/CR-02-ui-update` | UI development (CR-02). |
+| Branch                     | Purpose                         |
+| -------------------------- | ------------------------------- |
+| `main`                     | Stable integrated version.      |
+| `feature/CR-02-ui-update`  | UI development (CR-02).         |
 | `feature/CR-03-validation` | Validation development (CR-03). |
 
 **Rules:**
